@@ -8,6 +8,8 @@ A human-supervised copilot for Kubernetes microservice outages. When something b
 
 **Live demo (no install):** https://charan0512-incident-copilot.static.hf.space
 
+**Full explanation in simple English:** [`docs/Incident_Copilot_Explained.pdf`](docs/Incident_Copilot_Explained.pdf) (52 pages: idea, architecture, demo walkthroughs, results, professor's requests, Q&A).
+
 ![LLM investigation and root-cause report in the incident console](docs/figures/web_investigation.png)
 
 ---

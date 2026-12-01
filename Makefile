@@ -85,6 +85,9 @@ site: ## Server-free replay build of the website into dist/site (open with any s
 publish: ## Build dist/site and publish it as a free static Hugging Face Space (needs HF_TOKEN or `hf auth login`)
 	uv run --with huggingface_hub python scripts/deploy_hf_space.py
 
+guide: ## Plain-English PDF guide -> docs/Incident_Copilot_Explained.pdf
+	uv run --with reportlab python scripts/build_guide_pdf.py
+
 prototype: ## Early prototype CLI: cpu fault -> correlate -> RCA -> plan -> approve -> dry-run
 	uv run python -m console.cli.prototype --scenario cpu-stress --pretty
 
