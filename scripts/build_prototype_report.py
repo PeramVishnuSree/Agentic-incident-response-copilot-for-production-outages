@@ -135,18 +135,17 @@ def contents() -> None:
             ["Planner: preliminary experimental data", "6"],
             ["Evaluation methods for each component and for the entire pipeline", "7"],
             ["More data showing the system would work as conceived", "4–7"],
-            ["Most recent report submitted to Prof. Jerry Gao", "8"],
-            ["Literature survey on AI for site reliability engineering", "9"],
-            ["Survey of AI models for these problems", "10"],
-            ["Survey of fine-tuning strategies for incident response", "11"],
-            ["Advantages of agentic workflows for incident response", "12"],
-            ["How and why we select specific AI models", "13"],
-            ["Fine-tuning strategy for incident response", "14"],
+            ["Literature survey on AI for site reliability engineering", "8"],
+            ["Survey of AI models for these problems", "9"],
+            ["Survey of fine-tuning strategies for incident response", "10"],
+            ["Advantages of agentic workflows for incident response", "11"],
+            ["How and why we select specific AI models", "12"],
+            ["Fine-tuning strategy for incident response", "13"],
             [
                 "Early prototype: core functionality, basis for 295B, integration, contributions",
-                "15–18",
+                "14–17",
             ],
-            ["What we will do in 295B", "20"],
+            ["What we will do in 295B", "19"],
         ],
         [5.9, 1.0],
     )
@@ -317,11 +316,6 @@ def correlation() -> None:
             "Score each service: severity (weight 0.45) + upstreamness in the graph (0.30) + earlier onset (0.25).",
             "Emit the top-3 candidates. If the LLM is down, this ranked list still exists (graceful degradation).",
         ]
-    )
-    p(
-        "We also trained a small gradient-boosting ranker (features: anomaly score, onset time, upstreamness, log error "
-        "rate, metric count; GroupKFold by case): AC@1 0.889 [0.822, 0.944] on RE2-OB in our own harness, and results on "
-        "all 9 RCAEval suites (735 cases). These use the oracle injection time, so they are upper bounds."
     )
     h2("Official baselines on RE2-OB (90 cases, unmodified RCAEval code)")
     table(
@@ -554,20 +548,6 @@ def evaluation() -> None:
     )
 
 
-def gao_report() -> None:
-    h1("Most recent report submitted to Prof. Gao")
-    p(
-        "You asked for the most recent report submitted to Prof. Jerry Gao for the 295A milestone. It is <b>Workbook 2</b> "
-        "(295A_Design_Validation/artifacts/Workbook2_most_recent_Gao_milestone.pdf), attached with this report. Workbook 1 is older."
-    )
-    box(
-        "Superseded numbers in Workbook 2",
-        "Workbook 2 predates the official baseline re-runs. Its BARO figure (0.30) is superseded by 0.14, and N-Sigma "
-        "0.856 by 0.79 (official code). This report has the current numbers.",
-        "note",
-    )
-
-
 def surveys() -> None:
     h1("Literature survey: AI for site reliability engineering")
     p(
@@ -640,12 +620,6 @@ def surveys() -> None:
                 "Use structure (0.61 / 0.68)",
                 "Slower; RCD needs Python 3.8",
                 "Baselines",
-            ],
-            [
-                "Gradient-boosting ranker",
-                "0.889 AC@1 (own harness)",
-                "Needs labels; not explanatory",
-                "Learned ranker pilot",
             ],
             [
                 "Small open tool-using LLM (Qwen3-4B)",
@@ -978,7 +952,7 @@ def plan_295b() -> None:
             ],
             [
                 "Fine-tuning",
-                "QLoRA then DPO as in Section 14, on SJSU HPC",
+                "QLoRA then DPO as in Section 13, on SJSU HPC",
                 "Patrini (lead), Gandham (HPC)",
             ],
             [
@@ -1036,7 +1010,7 @@ def plan_295b() -> None:
         [
             "Agent AC@1 above the best baseline with <b>detected onset</b>, with a confidence interval excluding zero on the larger test set.",
             "Fault-type accuracy ≥ 70% (today 57%); packet loss handled or escalated by default.",
-            "Fine-tuned model adopted only if it passes the gates in Section 14.",
+            "Fine-tuned model adopted only if it passes the gates in Section 13.",
             "Zero executed actions without an approval record; every action reversible or escalated.",
             "Human study: measurable change in time to root cause and accuracy with the copilot.",
         ]
@@ -1093,7 +1067,6 @@ def main() -> None:
     ai_engine()
     planner()
     evaluation()
-    gao_report()
     surveys()
     model_selection()
     fine_tuning()

@@ -722,14 +722,8 @@ function renderArch() {
 
 function renderAbout() {
   $("#about").innerHTML = `
-    <h1>Team contributions &amp; safety properties</h1>
-    <p class="lede">One end-to-end path through every member's components.</p>
-    <div class="team">
-      <div class="card"><h3>Charan Sai Gandham</h3><ul><li>Kind / Online Boutique / Chaos Mesh testbed</li><li>Telemetry gateway and event schema</li><li>Fault scenarios and onset detection (C1–C3)</li></ul></div>
-      <div class="card"><h3>Naga Charan Patrini</h3><ul><li>N1: official RCAEval baselines with CIs; BARO 0.30 gap explained</li><li>N2: Telemetry Access Layer + leakage-tested replay</li><li>N3: local LLM agent, tools, bounded ReAct, trajectories</li></ul></div>
-      <div class="card"><h3>Vishnu Sree Peram</h3><ul><li>Remediation playbook planner</li><li>Approval gate and audit log</li><li>Allowlisted executor; evaluation interface</li></ul></div>
-    </div>
-    <h2>Safety properties demonstrated</h2>
+    <h1>Safety properties demonstrated</h1>
+    <p class="lede">Guarantees enforced by the code, end to end.</p>
     <div class="qa">
       <div class="card"><ul><li>Diagnosis path is read-only (no write tools exist in the agent).</li><li>No execution without an approval record with operator id.</li><li>Executor rejects off-allowlist actions and namespaces.</li><li>Default mode is dry-run; nothing touches a cluster.</li></ul></div>
       <div class="card"><ul><li>A failed remedy loops back to planning and needs a fresh approval.</li><li>The agent sees an anonymous case id and no data after <i>now</i> (leakage tests).</li><li>Every claim cites tool evidence ids; invalid tool calls are counted, not hidden.</li><li>Honest limits: oracle onset clock, rank-based confidence, 30-case sample.</li></ul></div>

@@ -2,7 +2,9 @@
 
 **Course:** CMPE 295 · Agentic Incident-Response Copilot  
 **Audience:** teammates / advisor who want the full story without jargon  
-**Last updated:** 2026-11-12
+**Last updated:** 2026-12-02
+
+> **Numbers updated (2026-12-02).** Baseline scores below are the official RCAEval code on RE2-OB (90 cases), the same numbers as the web console, README and 295A report: N-Sigma AC@1 0.79, BARO 0.14, E-Diagnosis 0.03. Earlier versions of this file showed 0.86 / 0.30 / 0.11 from our own harness; those are superseded. The GBT ranker number (0.89) is from our own harness and is not comparable to the official baselines.
 
 This document explains **everything we have done and talked about**: the product architecture, what RCAEval is, apps vs releases, faults, columns, EDA, time windows, BARO, N-Sigma, E-Diagnosis, the small GBT ranker, accuracy scores, old vs new targets, and what is / is not finished.
 
@@ -298,24 +300,22 @@ Simple idea:
 2. Find big changes after the fault starts  
 3. Rank suspicious services  
 
-On **RE2-OB (90 cases)** our run:
+On **RE2-OB (90 cases)**, official RCAEval code:
 
 | Score | Value |
 |------:|------:|
-| AC@1 | ~0.30 |
-| AC@3 | ~0.92 |
-| Avg@5 | ~0.80 |
+| AC@1 | 0.14 |
+| AC@3 | 0.88 |
+| Avg@5 | 0.74 |
 
-Published BARO reference on Online Boutique metric data is about **Avg@5 ≈ 0.86**. Our RE2-OB number is nearby.
+Our first harness reported AC@1 ≈ 0.30 because it called BARO without its dataset argument. With the official code, redis-cart metrics with zero inter-quartile range get huge robust scores and push the true service down to #2 or #3.
 
-BARO is often weak at exact #1, stronger at getting truth into top-3.
+BARO is weak at exact #1, stronger at getting truth into top-3.
 
-Per-fault on RE2-OB (BARO AC@1 roughly):
+Per-fault on RE2-OB (BARO AC@1):
 
-- disk high (~0.87)  
-- mem medium (~0.47)  
-- loss lower (~0.27)  
-- cpu / delay / socket very low (~0.07)
+- loss 0.40, mem 0.33, disk 0.13  
+- cpu / delay / socket 0.00
 
 So some faults are much harder than others. That is why we set **per-fault targets**, not one fake number for everything.
 
@@ -327,14 +327,14 @@ On same RE2-OB cases:
 
 | Score | Value |
 |------:|------:|
-| AC@1 | ~0.86 |
-| AC@3 | ~0.97 |
+| AC@1 | 0.79 [0.70, 0.87] |
+| AC@3 | 0.94 |
 
-So on this suite, N-Sigma beats BARO at top-1. Useful competitor.
+So on this suite, N-Sigma beats BARO at top-1. It is the strongest official baseline.
 
 ### E-Diagnosis
 
-Another RCAEval baseline. On RE2-OB it was weak (~0.11 AC@1). Kept as a lower reference.
+Another RCAEval baseline. On RE2-OB it was weak (0.03 AC@1). Kept as a lower reference.
 
 ---
 
@@ -356,9 +356,9 @@ This is **not** ChatGPT, **not** a deep custom neural net, **not** the full copi
 3. Sort services by predicted score → ranking
 4. Grade with AC@1 / AC@3
 
-On RE2-OB: about **AC@1 ≈ 0.89**, **AC@3 ≈ 0.98** (cross-validated by case).
+On RE2-OB: about **AC@1 ≈ 0.89**, **AC@3 ≈ 0.98** (cross-validated by case, our own harness, oracle injection time).
 
-Treat it as a **pilot ranking model**, proof that learned ranking can work on these features — not the finished product AI.
+Treat it as a **pilot ranking model**, proof that learned ranking can work on these features — not the finished product AI. It is not part of the current prototype, and its number is not comparable to the official baselines above.
 
 ### BARO vs GBT one-liner
 
@@ -378,7 +378,7 @@ We ran the harness across **all 9 suites (735 cases)**:
 
 Master table: `eval/artifacts/rcaeval/ALL_SUITES_RESULTS.md`
 
-Example highlights:
+Example highlights (our original harness; on RE2-OB the official BARO is 0.14, not 0.300):
 
 | Suite | Ranker AC@1 | BARO AC@1 |
 |-------|------------:|----------:|
@@ -408,16 +408,18 @@ These were **guesses**, not derived from experiments. Professor feedback: valida
 
 | Method | Top-1 | Top-3 |
 |--------|------:|------:|
-| BARO | ~30% | ~92% |
-| N-Sigma | ~86% | ~97% |
-| Our GBT | ~89% | ~98% |
+| BARO (official) | 14% | 88% |
+| N-Sigma (official) | 79% | 94% |
+| LLM agent, Qwen3-4B (30 cases) | 93% | 100% |
+
+On the same 30 cases N-Sigma scores 83%; the agent's +10 points has a 95% CI of [−7, +27], so it is not yet significant.
 
 ### New engineering targets (from baselines)
 
 Roughly:
 
-- Gate: AC@1 ≥ **~0.78**, AC@3 ≥ **~0.92**, Avg@5 ≥ **~0.86**  
-- Stretch: AC@1 ≥ **~0.86**, AC@3 ≥ **~0.95**  
+- Gate: AC@1 ≥ **best official baseline (N-Sigma 0.79)**, AC@3 ≥ **~0.92**  
+- Stretch: beat N-Sigma with a paired CI above zero on more cases  
 - Plus **per-fault gates** (disk already high for BARO; cpu/delay/socket harder)
 
 Human-study sizing from that pilot variance: about **≥152 labelled cases** for accuracy estimation; ~**12 operators** for a first time-to-RCA variance pilot.
