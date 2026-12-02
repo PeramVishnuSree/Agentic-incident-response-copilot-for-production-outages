@@ -1,5 +1,7 @@
 # RCAEval — All Suites Results
 
+> **Note (2026-11-24).** The BARO columns come from our original harness. On RE2-OB the official RCAEval BARO gives AC@1 = 0.14, not 0.300; see `docs/baselines.md`. The ranker columns are also our own harness and are not comparable to the official baselines.
+
 Data root: `/Users/charan/Desktop/Masters RCA/datasets/RCAEval`
 
 | Suite | Cases | Window | Ranker AC@1 | Ranker AC@3 | BARO AC@1 | BARO AC@3 | BARO Avg@5 |

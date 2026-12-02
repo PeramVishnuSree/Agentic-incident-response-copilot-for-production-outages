@@ -1,5 +1,7 @@
 # Metrics validation (Workbook professor item #3)
 
+> **Superseded baseline numbers (2026-11-24).** The BARO / N-Sigma rows below come from our original harness. The official RCAEval re-run gives BARO 0.14 and N-Sigma 0.79 on RE2-OB; see `docs/baselines.md`. The method (bootstrap CIs, baseline-relative gates) still applies.
+
 **Question:** Have any preliminary experiments validated the evaluation metrics?
 **Answer now:** Yes — RE2-OB pilot with BARO + other RCAEval metric baselines,
 bootstrap 95% CIs, revised targets relative to BARO (per fault), and a study-size calc.
