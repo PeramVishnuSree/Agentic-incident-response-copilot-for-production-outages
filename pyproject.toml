@@ -58,6 +58,9 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.pytest.ini_options]
 addopts = "-ra"
 testpaths = ["libs", "services", "tests"]
+# Put the repo root on sys.path so tests can `import eval.rcaeval.*`
+# (the eval package is run as a module, not installed as a workspace member).
+pythonpath = ["."]
 
 [tool.mypy]
 python_version = "3.11"
